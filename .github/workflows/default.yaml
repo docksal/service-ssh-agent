@@ -15,6 +15,7 @@ on:
 # Runs for the same commit (e.g., master and a release tag) share intermediate image tags, so do not run them in parallel
 concurrency:
   group: ${{ github.workflow }}-${{ github.sha }}
+  queue: max # By default, a newer run cancels the pending one, which could be a release
 
 defaults:
   run:
